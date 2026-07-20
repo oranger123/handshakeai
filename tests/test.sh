@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+
+mkdir -p /logs/verifier /app
+
+# pytest is baked into the environment image (environment/Dockerfile).
+set +e
+pytest /tests/test_outputs.py -rA
+status=$?
+set -e
+
+if [ "$status" -eq 0 ]; then
+  echo 1 > /logs/verifier/reward.txt
+  echo '{"reward": 1}' > /logs/verifier/reward.json
+  echo 1 > /app/reward.txt
+else
+  echo 0 > /logs/verifier/reward.txt
+  echo '{"reward": 0}' > /logs/verifier/reward.json
+  echo 0 > /app/reward.txt
+fi

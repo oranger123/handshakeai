@@ -1,0 +1,24 @@
+Trial log-report__hqdSMXy failed: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__hqdsmxy --project-directory /home/uma/fix-task-broken/log-report/environment -f /home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-base.yaml -f /home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml build. Return code: 1. Stdout:  Image log-report__hqdsmxy-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 564B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 246B done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG python:3.13-slim-bookworm@sha256:xxxxx results in empty or invalid base image name (line 1)
+#2 DONE 0.0s
+Dockerfile:1
+
+--------------------
+
+   1 | >>> FROM python:3.13-slim-bookworm@sha256:xxxxx
+
+   2 |     
+
+   3 |     RUN pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5
+
+--------------------
+
+failed to solve: failed to parse stage name "python:3.13-slim-bookworm@sha256:xxxxx": invalid reference format
+
+. Stderr: None. 

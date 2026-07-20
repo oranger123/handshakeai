@@ -1,0 +1,81 @@
+{
+    "id": "60685a5b-70ce-41ce-a17f-c5dc0674ef50",
+    "task_name": "log-report",
+    "trial_name": "log-report__hqdSMXy",
+    "trial_uri": "file:///home/uma/fix-task-broken/log-report/jobs/2026-07-17__18-24-17/log-report__hqdSMXy",
+    "task_id": {
+        "path": "."
+    },
+    "source": null,
+    "task_checksum": "ca37e3baa324d475c173421d7e49fafc8fff2a2f41120d547dc057d3688f705d",
+    "config": {
+        "task": {
+            "path": ".",
+            "git_url": null,
+            "git_commit_id": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "log-report__hqdSMXy",
+        "trials_dir": "jobs/2026-07-17__18-24-17",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts_json": null,
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "581d646c-2dd4-47f7-aba8-b34b381fe352"
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "exception_info": {
+        "exception_type": "RuntimeError",
+        "exception_message": "Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__hqdsmxy --project-directory /home/uma/fix-task-broken/log-report/environment -f /home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-base.yaml -f /home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml build. Return code: 1. Stdout:  Image log-report__hqdsmxy-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 564B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 246B done\n#2 WARN: InvalidDefaultArgInFrom: Default value for ARG python:3.13-slim-bookworm@sha256:xxxxx results in empty or invalid base image name (line 1)\n#2 DONE 0.0s\nDockerfile:1\n\n--------------------\n\n   1 | >>> FROM python:3.13-slim-bookworm@sha256:xxxxx\n\n   2 |     \n\n   3 |     RUN pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5\n\n--------------------\n\nfailed to solve: failed to parse stage name \"python:3.13-slim-bookworm@sha256:xxxxx\": invalid reference format\n\n. Stderr: None. ",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 514, in run\n    await self._setup_environment()\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 221, in _setup_environment\n    await self._start_environment_with_retry()\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/__init__.py\", line 393, in <lambda>\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 233, in _start_environment_with_retry\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 341, in start\n    await self._run_docker_compose_command([\"build\"])\n  File \"/home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 318, in _run_docker_compose_command\n    raise RuntimeError(\nRuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__hqdsmxy --project-directory /home/uma/fix-task-broken/log-report/environment -f /home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-base.yaml -f /home/uma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml build. Return code: 1. Stdout:  Image log-report__hqdsmxy-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 564B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 246B done\n#2 WARN: InvalidDefaultArgInFrom: Default value for ARG python:3.13-slim-bookworm@sha256:xxxxx results in empty or invalid base image name (line 1)\n#2 DONE 0.0s\nDockerfile:1\n\n--------------------\n\n   1 | >>> FROM python:3.13-slim-bookworm@sha256:xxxxx\n\n   2 |     \n\n   3 |     RUN pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5\n\n--------------------\n\nfailed to solve: failed to parse stage name \"python:3.13-slim-bookworm@sha256:xxxxx\": invalid reference format\n\n. Stderr: None. \n",
+        "occurred_at": "2026-07-17T18:24:20.623853"
+    },
+    "started_at": "2026-07-17T14:24:20.173024Z",
+    "finished_at": "2026-07-17T14:24:20.815456Z",
+    "environment_setup": {
+        "started_at": "2026-07-17T14:24:20.173680Z",
+        "finished_at": "2026-07-17T14:24:20.622280Z"
+    },
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": null
+}
